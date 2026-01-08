@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>XV de Cami • Invitación</title>
+  <meta name="description" content="Invitación digital · XV" />
+
+  <style>
+    :root{
+      /* Paleta gris como la captura */
+      --bg0:#0b0d12;
+      --bg1:#0a0c11;
+
+      --pillBg: rgba(255,255,255,.07);
+      --pillBorder: rgba(255,255,255,.12);
+
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.68);
+
+      --shadow: 0 22px 70px rgba(0,0,0,.55);
+      --radius: 26px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, var(--bg0), var(--bg1));
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+
+    .wrap{width:min(560px,100%); margin:0 auto; padding:22px 14px 50px}
+
+    .topbar{
+      display:flex; justify-content:flex-start; align-items:center;
+      gap:10px; flex-wrap:wrap;
+      margin-bottom:14px;
+    }
+    .pill{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:10px 14px;
+      border-radius:999px;
+      border:1px solid var(--pillBorder);
+      background: var(--pillBg);
+      color: var(--muted);
+      font-size:.95rem;
+      font-weight:700;
+      user-select:none;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+      white-space:nowrap;
+    }
+    .dot{
+      width:10px;height:10px;border-radius:999px;
+      background: rgba(255,255,255,.55);
+      box-shadow: 0 0 18px rgba(255,255,255,.15);
+    }
+    .pill b{color:var(--text); font-weight:900}
+
+    /* CARD principal */
+    .cardMain{
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: calc(var(--radius) + 10px);
+      overflow:hidden;
+      box-shadow: var(--shadow);
+      background:
+        radial-gradient(900px 380px at 50% 0%, rgba(255,255,255,.18), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+    }
+
+    /* HEADER gris como captura */
+    .hero{
+      text-align:center;
+      padding:26px 18px 18px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.12), rgba(0,0,0,.10)),
+        linear-gradient(180deg, #7f8082, #5f6062 55%, #2a2c30);
+    }
+    .kicker{
+      display:flex; gap:10px; align-items:center;
+      color: rgba(255,255,255,.72);
+      font-weight:800;
+      letter-spacing:.30em;
+      text-transform:uppercase;
+      font-size:.88rem;
+      justify-content:center;
+      margin-top:2px;
+    }
+    .kicker .line{
+      height:1px; flex:1; max-width:90px;
+      background: rgba(255,255,255,.25);
+    }
+    .hero h1{
+      margin:12px 0 8px;
+      font-size: 3.6rem;
+      line-height:1;
+      font-weight:900;
+      letter-spacing:-.02em;
+    }
+    .hero p{
+      margin:0;
+      color: rgba(255,255,255,.78);
+      font-size:1.15rem;
+      line-height:1.55;
+      font-weight:650;
+    }
+    .hero p strong{color: rgba(255,255,255,.92); font-weight:900}
+
+    /* DETALLES */
+    .details{
+      padding:14px 14px 16px;
+      background: rgba(0,0,0,.14);
+      border-top:1px solid rgba(255,255,255,.08);
+    }
+    .detailsTop{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:12px;
+    }
+    .detailsTop .title{
+      font-weight:950;
+      font-size:1.2rem;
+      margin-left:4px;
+      color: rgba(255,255,255,.92);
+    }
+    .datePill{
+      padding:10px 14px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color: rgba(255,255,255,.78);
+      font-weight:850;
+      font-size:.95rem;
+      white-space:nowrap;
+    }
+
+    .rows{
+      border-radius: 22px;
+      background: rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.10);
+      overflow:hidden;
+    }
+    .row{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+      padding:14px 16px;
+      align-items:start;
+      border-top:1px dashed rgba(255,255,255,.10);
+    }
+    .row:first-child{border-top:none}
+    .k{
+      color: rgba(255,255,255,.70);
+      font-weight:900;
+      font-size:1.05rem;
+    }
+    .v{
+      text-align:right;
+      font-weight:950;
+      color: rgba(255,255,255,.86);
+      line-height:1.15;
+      font-size:1.15rem;
+    }
+    .v small{
+      display:block;
+      font-weight:750;
+      color: rgba(255,255,255,.62);
+      margin-top:4px;
+      font-size:1rem;
+    }
+
+    /* CONTADOR */
+    .countRow{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      margin-top:12px;
+    }
+    .countBox{
+      flex: 1 1 88px;
+      min-width:88px;
+      padding:10px 12px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.16);
+      text-align:center;
+    }
+    .countBox .n{
+      font-weight:950;
+      font-size:1.35rem;
+      letter-spacing:-.01em;
+    }
+    .countBox .l{
+      color: rgba(255,255,255,.65);
+      font-size:.76rem;
+      letter-spacing:.10em;
+      text-transform:uppercase;
+      font-weight:900;
+      margin-top:2px;
+    }
+
+    .important{
+      margin-top:12px;
+      padding:12px 14px;
+      border-radius: 18px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      color: rgba(255,255,255,.72);
+      font-weight:750;
+      line-height:1.45;
+    }
+    .important b{color: rgba(255,255,255,.90); font-weight:950}
+
+    .btnRow{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+      margin-top:14px;
+    }
+    .btn{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:14px 14px;
+      border-radius: 18px;
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.06);
+      color: rgba(255,255,255,.90);
+      text-decoration:none;
+      font-weight:950;
+      box-shadow: 0 10px 30px rgba(0,0,0,.22);
+      user-select:none;
+      cursor:pointer;
+      appearance:none;
+    }
+    .btn:active{transform: scale(.99)}
+    .btn.primary{
+      background: rgba(255,255,255,.10);
+      border-color: rgba(255,255,255,.22);
+    }
+
+    .confirm{
+      margin-top:12px;
+      width:100%;
+      text-align:center;
+      padding:14px 14px;
+      border-radius: 18px;
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.08);
+      color: rgba(255,255,255,.92);
+      font-weight:950;
+      text-decoration:none;
+      box-shadow: 0 10px 30px rgba(0,0,0,.22);
+      display:block;
+    }
+
+    /* Secciones */
+    .section{
+      margin-top:16px;
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: calc(var(--radius) + 4px);
+      background: rgba(255,255,255,.03);
+      box-shadow: 0 14px 44px rgba(0,0,0,.35);
+      overflow:hidden;
+    }
+    .sectionHeader{
+      padding:14px 16px;
+      background: rgba(255,255,255,.05);
+      border-bottom:1px solid rgba(255,255,255,.08);
+      display:flex; align-items:center; justify-content:space-between;
+      gap:10px;
+    }
+    .sectionHeader h2{
+      margin:0;
+      font-size:1.05rem;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+    }
+    .sectionBody{padding:14px 16px}
+
+    .card{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+      border-radius: var(--radius);
+      padding: 14px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .cardTitle{
+      margin:0 0 10px;
+      display:flex; align-items:center; justify-content:space-between;
+      gap:10px;
+      font-weight:950;
+      letter-spacing:-.01em;
+    }
+    .cardTitle small{
+      color:var(--muted);
+      font-weight:900;
+      letter-spacing:.10em;
+      text-transform:uppercase;
+      font-size:.72rem;
+    }
+
+    .twoCol{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    @media (max-width: 700px){ .twoCol{grid-template-columns:1fr} }
+
+    .map{
+      width:100%;
+      height:320px;
+      border:0;
+      border-radius: 18px;
+      overflow:hidden;
+      filter: saturate(1.0) contrast(1.02);
+    }
+
+    .note{margin:10px 0 0; color:var(--muted); line-height:1.55}
+    .footer{margin-top:16px; text-align:center; color:var(--muted); font-size:.92rem}
+
+    /* YouTube hidden */
+    #ytPlayer{
+      position:fixed;
+      width:1px; height:1px;
+      left:-9999px; top:-9999px;
+      opacity:0;
+      pointer-events:none;
+    }
+
+    /* Toast */
+    .toast{
+      position:fixed;
+      left:50%;
+      transform:translateX(-50%);
+      bottom:18px;
+      padding:10px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(0,0,0,.50);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color:var(--text);
+      box-shadow: 0 18px 50px rgba(0,0,0,.55);
+      opacity:0;
+      pointer-events:none;
+      transition: opacity .18s ease, transform .18s ease;
+      font-weight:900;
+      z-index:999;
+    }
+    .toast.show{opacity:1; transform:translateX(-50%) translateY(-2px);}
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <div class="topbar">
+      <div class="pill"><span class="dot"></span> Invitación digital · XV</div>
+      <div class="pill">Reservar color: <b>PLATEADO</b></div>
+    </div>
+
+    <div class="cardMain">
+      <div class="hero">
+        <div class="kicker">
+          <span class="line"></span>
+          <span>MIS XV</span>
+          <span class="line"></span>
+        </div>
+
+        <h1 id="nombre">Cami</h1>
+        <p>
+          Te invito a compartir una noche<br>
+          inolvidable ✨<br>
+          <strong>¡No faltes!</strong>
+        </p>
+      </div>
+
+      <div class="details">
+        <div class="detailsTop">
+          <div class="title">Detalles</div>
+          <div class="datePill" id="fechaLarga">viernes, 20 de febrero de 2026</div>
+        </div>
+
+        <div class="rows">
+          <div class="row">
+            <div class="k">Fecha</div>
+            <div class="v">Viernes<br>20/02/2026</div>
+          </div>
+          <div class="row">
+            <div class="k">Horario</div>
+            <div class="v">22:00 <small>a</small>05:00</div>
+          </div>
+          <div class="row">
+            <div class="k">Dirección</div>
+            <div class="v">Yapeyú 479<small>Bernal, Buenos Aires</small></div>
+          </div>
+        </div>
+
+        <!-- Contador -->
+        <div class="countRow" aria-label="Cuenta regresiva">
+          <div class="countBox"><div class="n" id="dd">0</div><div class="l">Días</div></div>
+          <div class="countBox"><div class="n" id="hh">00</div><div class="l">Horas</div></div>
+          <div class="countBox"><div class="n" id="mm">00</div><div class="l">Min</div></div>
+          <div class="countBox"><div class="n" id="ss">00</div><div class="l">Seg</div></div>
+        </div>
+
+        <!-- ✅ ÚNICA sección de colores (se mantiene acá) -->
+        <div class="important">
+          🟢 <b>Importante:</b> Reservá el color <b>plateado/gris</b> y <b>verde</b> (todos sus tonos, incluido <b>petróleo</b>).
+        </div>
+
+        <div class="btnRow">
+          <button class="btn primary" id="btnAgendar" type="button">Agendar</button>
+          <a class="btn" id="btnMaps" href="#" target="_blank" rel="noopener">Cómo llegar</a>
+        </div>
+
+        <a class="confirm" id="btnConfirmar" href="#" target="_blank" rel="noopener">Confirmar</a>
+      </div>
+    </div>
+
+    <!-- Tema (solo nombre) -->
+    <section class="section">
+      <div class="sectionHeader">
+        <h2>Tema</h2>
+        <div class="pill">Música</div>
+      </div>
+      <div class="sectionBody">
+        <div class="card">
+          <div class="cardTitle">
+            <span>Rihanna — Diamonds</span>
+            <small>—</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Info + mapa -->
+    <section class="section" id="info">
+      <div class="sectionHeader">
+        <h2>Información general</h2>
+        <div class="pill">Ubicación</div>
+      </div>
+      <div class="sectionBody">
+        <div class="twoCol">
+          <div class="card">
+            <div class="cardTitle">
+              <span>Dirección</span>
+              <small>Cómo llegar</small>
+            </div>
+            <div class="note" style="margin:0">
+              <b>Yapeyú 479</b><br>
+              Bernal, Buenos Aires
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px">
+              <a class="btn primary" id="btnMaps2" href="#" target="_blank" rel="noopener">Abrir en Maps</a>
+              <button class="btn" id="btnAgendar2" type="button">Agregar al calendario</button>
+            </div>
+          </div>
+
+          <div class="card" id="ubicacion">
+            <div class="cardTitle">
+              <span>Mapa</span>
+              <small>Vista</small>
+            </div>
+            <iframe class="map" id="mapFrame" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Regalos / Alias -->
+    <section class="section">
+      <div class="sectionHeader">
+        <h2>Regalos</h2>
+        <div class="pill">Alias</div>
+      </div>
+      <div class="sectionBody">
+        <div class="card">
+          <div class="cardTitle">
+            <span>Alias</span>
+            <small>Copiar</small>
+          </div>
+
+          <p class="note" style="margin:0; white-space:pre-line">
+El regalo más valioso para mi es poder compartir esta noche con vos, celebrando mis 15 años.
+
+Tu compañía será siempre lo más importante, pero si deseas acompañarme con un regalo,
+
+ será bienvenido de la forma que elijas.
+
+
+Para quienes deseen opcion digital:
+          </p>
+
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:12px">
+            <div class="pill" style="font-weight:950; color:var(--text)">
+              <span id="aliasTxt">camiiferreyraa.mp</span>
+            </div>
+            <button class="btn primary" id="btnCopiarAlias" type="button">Copiar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">Hecho con ❤️ para los XV de Cami</div>
+  </div>
+
+  <!-- YouTube hidden -->
+  <div id="ytPlayer"></div>
+  <div class="toast" id="toast">Copiado ✅</div>
+
+  <script>
+    const EVENT = {
+      nombre: "Cami",
+      fechaLarga: "viernes, 20 de febrero de 2026",
+      // cuenta regresiva hasta inicio del evento
+      inicioISO: "2026-02-20T22:00:00-03:00",
+      duracionHoras: 7,
+      mapsLink: "https://www.google.com/maps/search/?api=1&query=Yapey%C3%BA%20479%2C%20Bernal%2C%20Buenos%20Aires",
+      mapsEmbed: "https://www.google.com/maps?q=Yapey%C3%BA%20479%20Bernal%20Buenos%20Aires&z=16&output=embed",
+      whatsappNumero: "5491159595434",
+      whatsappMsg: "Hola! Confirmo asistencia a los XV 🙂",
+      alias: "camiiferreyraa.mp"
+    };
+
+    // YouTube
+    const YT_VIDEO_ID = "0-p5EbAsxUM";
+    const START_AT_SECONDS = 10;
+
+    // Set textos + links
+    document.getElementById("nombre").textContent = EVENT.nombre;
+    document.getElementById("fechaLarga").textContent = EVENT.fechaLarga;
+    document.getElementById("btnMaps").href = EVENT.mapsLink;
+    document.getElementById("btnMaps2").href = EVENT.mapsLink;
+    document.getElementById("mapFrame").src = EVENT.mapsEmbed;
+    document.getElementById("btnConfirmar").href =
+      `https://wa.me/${EVENT.whatsappNumero}?text=${encodeURIComponent(EVENT.whatsappMsg)}`;
+    document.getElementById("aliasTxt").textContent = EVENT.alias;
+
+    // Contador
+    const startDate = new Date(EVENT.inicioISO);
+    const pad = (n)=>String(n).padStart(2,"0");
+
+    function tick(){
+      const now = new Date();
+      let diff = startDate - now;
+      if(diff < 0) diff = 0;
+
+      const totalSeconds = Math.floor(diff/1000);
+      const d = Math.floor(totalSeconds / 86400);
+      const h = Math.floor((totalSeconds % 86400) / 3600);
+      const m = Math.floor((totalSeconds % 3600) / 60);
+      const s = totalSeconds % 60;
+
+      document.getElementById("dd").textContent = d;
+      document.getElementById("hh").textContent = pad(h);
+      document.getElementById("mm").textContent = pad(m);
+      document.getElementById("ss").textContent = pad(s);
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    // Toast
+    const toast = document.getElementById("toast");
+    let toastTimer = null;
+    function showToast(msg){
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(()=>toast.classList.remove("show"), 1400);
+    }
+
+    // Copiar alias
+    document.getElementById("btnCopiarAlias").addEventListener("click", async () => {
+      try{
+        await navigator.clipboard.writeText(EVENT.alias);
+        showToast("Copiado ✅");
+      }catch(e){
+        showToast("No se pudo copiar 😅");
+      }
+    });
+
+    // Calendario .ics
+    function toICSDate(d){
+      const z = new Date(d.getTime() - d.getTimezoneOffset()*60000);
+      return z.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}Z$/,"Z");
+    }
+    function downloadICS(){
+      const start = new Date(EVENT.inicioISO);
+      const end = new Date(start.getTime() + EVENT.duracionHoras*60*60*1000);
+
+      const ics =
+`BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Invitacion XV//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:${Date.now()}@xv
+DTSTAMP:${toICSDate(new Date())}
+DTSTART:${toICSDate(start)}
+DTEND:${toICSDate(end)}
+SUMMARY:XV de ${EVENT.nombre}
+LOCATION:Yapeyú 479, Bernal, Buenos Aires
+DESCRIPTION:Confirmación por WhatsApp. Alias: ${EVENT.alias}
+END:VEVENT
+END:VCALENDAR`;
+
+      const blob = new Blob([ics], {type:"text/calendar;charset=utf-8"});
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `XV_${EVENT.nombre}.ics`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast("Agendado ✅");
+    }
+
+    document.getElementById("btnAgendar").addEventListener("click", downloadICS);
+    document.getElementById("btnAgendar2").addEventListener("click", downloadICS);
+
+    // YouTube audio hidden: arranca al primer toque, en segundo 10 (sin leyendas)
+    let player = null;
+    let ready = false;
+    let requested = false;
+    let started = false;
+
+    (function(){
+      const tag = document.createElement("script");
+      tag.src = "https://www.youtube.com/iframe_api";
+      document.head.appendChild(tag);
+    })();
+
+    window.onYouTubeIframeAPIReady = function(){
+      player = new YT.Player("ytPlayer", {
+        videoId: YT_VIDEO_ID,
+        playerVars: {
+          autoplay: 0,
+          controls: 0,
+          disablekb: 1,
+          fs: 0,
+          modestbranding: 1,
+          rel: 0,
+          playsinline: 1
+        },
+        events: { onReady: () => { ready = true; if(requested) startMusic(); } }
+      });
+    };
+
+    function startMusic(){
+      if(!player || !ready || started) return;
+      try{
+        player.unMute();
+        player.setVolume(100);
+        player.seekTo(START_AT_SECONDS, true);
+        player.playVideo();
+        started = true;
+      }catch(e){}
+    }
+
+    function requestStart(){
+      requested = true;
+      if(ready) startMusic();
+    }
+
+    ["pointerdown","touchstart","click","keydown"].forEach(ev=>{
+      window.addEventListener(ev, requestStart, { once:true, passive:true });
+    });
+  </script>
+</body>
+</html>
